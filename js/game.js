@@ -359,7 +359,7 @@ export function createGame({ stage, camera, renderer, hud, host }) {
           particles.emit({ pos: W.clone(), count: 40, color: "#7fbf9a", speed: 0.4, size: 0.022, life: 1.4, gravity: 0.25, jitter: 0.25 });
         }
         hud.meter(true, "露出來的表面積", [0.1, 0.35, 0.65, 1][phase], area[phase]);
-        hud.toast(L.phases[phase - 1]);
+        hud.toast(L.phases[phase - 1], { ms: 3200 });
         await wait(0.6);
         xj.setFace("happy");
         busy = false;
@@ -690,7 +690,7 @@ export function createGame({ stage, camera, renderer, hud, host }) {
     });
   }
 
-  // ---------- 第 5 關：DSW 滴定（核心） ----------
+  // ---------- 第 5 關：DSW 滴加（核心） ----------
   function L5(L) {
     return new Promise((resolve) => {
       const lat = persist.lattice;

@@ -16,6 +16,7 @@
 import base64
 import json
 import queue
+import os
 import sys
 import time
 from pathlib import Path
@@ -52,6 +53,8 @@ def desk_background(seed=3):
     base = np.stack([150 + 40 * grain + 8 * noise, 110 + 30 * grain + 8 * noise, 75 + 20 * grain + 8 * noise], -1)
     img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
     d = ImageDraw.Draw(img)
+    if os.environ.get("AR_FAKE_PLAIN") == "1":  # 論文配圖用：只留木紋桌面，不畫筆記本與鉛筆
+        return img
     d.rectangle([10, 300, 90, 470], fill=(225, 225, 215))  # 桌上的筆記本與鉛筆（增加真實感）
     d.line([(20, 30), (130, 120)], fill=(240, 200, 40), width=8)
     return img
